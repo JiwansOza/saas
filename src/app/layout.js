@@ -113,6 +113,7 @@ export default async function RootLayout({ children }) {
             <script
               src="https://yash-loader-worker.pushkarnagwekar.workers.dev/l/pretaloader.js?d=saas-tan-omega.vercel.app"
               data-api="https://app.pretasystems.com/v4/api"
+              data-measure="https://preta-ingest-worker-test.pushkarnagwekar.workers.dev"
               data-ctx-var="__PRETA_CTX__"
               data-debug="true"
             ></script>

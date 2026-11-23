@@ -26,6 +26,8 @@ const PRETA_HOSTS = [
     // The "yash" test loader (Worker-Phase1, env `test`), which this site now loads for the v4
     // dashboard while Preta's own analytics is built and tested.
     'https://yash-loader-worker.pushkarnagwekar.workers.dev',
+    // Preta's own analytics (test): the measure bundle (/_p/m.js) and its beacons (/_p/e).
+    'https://preta-ingest-worker-test.pushkarnagwekar.workers.dev',
     'https://app.pretasystems.com',
 ];
 
