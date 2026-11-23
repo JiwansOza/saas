@@ -90,26 +90,28 @@ export default async function RootLayout({ children }) {
             }}
           />
         )}
-        {/* Preta loader — v1, matching the dashboard this site's company now lives in. The
-            loader host and data-api must come from the SAME dashboard: a v1 loader asking a v2
-            API finds no config for this domain and silently renders nothing. Context comes from
-            the window var above, so there is no /users/preta-token fetch to fail. */}
+        {/* Preta loader — the "yash" test loader with the v4 dashboard API. This site is the test
+            bed for Preta's own analytics on v4, with its own company. The loader host and
+            data-api must point at the SAME dashboard: a loader asking another dashboard's API
+            finds no config for this domain and silently renders nothing, so the test loader's
+            API_URL must be the v4 API too. Context comes from the window var above, so there is
+            no /users/preta-token fetch to fail. */}
         {!pretaViaGtm && (
           <>
             {/* Warm the loader connection early. No crossOrigin: a plain <script src> uses a
                 credentialed connection, and a crossorigin preconnect would warm the wrong pool. */}
-            <link rel="preconnect" href="https://loader-v1.pretasystems.com" />
+            <link rel="preconnect" href="https://yash-loader-worker.pushkarnagwekar.workers.dev" />
             {/* Two tags instead of /boot, so the preload scanner starts both with the document
                 and nothing waits on /boot to name them. Order matters: the bundle reads
                 window.PRETA_CONFIG as it initialises, so config must execute first. No async
                 (bundle could run before config) and no defer (runs too late to paint early).
                 data-* belong on the loader tag — the bundle finds them via document.currentScript. */}
             {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-            <script src="https://loader-v1.pretasystems.com/config?d=saas-tan-omega.vercel.app"></script>
+            <script src="https://yash-loader-worker.pushkarnagwekar.workers.dev/config?d=saas-tan-omega.vercel.app"></script>
             {/* eslint-disable-next-line @next/next/no-sync-scripts */}
             <script
-              src="https://loader-v1.pretasystems.com/l/pretaloader.js?d=saas-tan-omega.vercel.app"
-              data-api="https://app.pretasystems.com/v1/api"
+              src="https://yash-loader-worker.pushkarnagwekar.workers.dev/l/pretaloader.js?d=saas-tan-omega.vercel.app"
+              data-api="https://app.pretasystems.com/v4/api"
               data-ctx-var="__PRETA_CTX__"
               data-debug="true"
             ></script>
