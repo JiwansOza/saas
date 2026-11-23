@@ -57,15 +57,16 @@ async function getPretaContext() {
 export default async function RootLayout({ children }) {
   const { pretaUser, token } = await getPretaContext();
 
-  // Google Tag Manager, so the "installs through a tag manager" path can be tested for real.
-  // Unset means no container loads at all - nothing on this site depends on GTM.
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "";
-
-  // Set NEXT_PUBLIC_PRETA_VIA_GTM=true to drop the direct <script> below and load Preta from
-  // inside the GTM container instead. That is what makes the two onboarding signals diverge:
-  // the HTML scrape can no longer see the tag (GTM injects it in the browser), while the
-  // runtime "seen" record still proves the loader ran. Flip it back to compare.
-  const pretaViaGtm = process.env.NEXT_PUBLIC_PRETA_VIA_GTM === "true";
+  // GTM is switched OFF in code for now, whatever NEXT_PUBLIC_GTM_ID / NEXT_PUBLIC_PRETA_VIA_GTM
+  // say in Vercel. The container GTM-53VCW5ZG still injects the old v1 loader
+  // (loader-v1 …/boot), which would race the yash test loader below and put two Preta loaders on
+  // the page while this site is the v4 analytics test bed. The loader is loaded directly in
+  // <head> instead. To test the tag-manager install path again, restore the two env reads:
+  //   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "";
+  //   const pretaViaGtm = process.env.NEXT_PUBLIC_PRETA_VIA_GTM === "true";
+  // and update the container's Preta tag to the loader this site should use.
+  const gtmId = "";
+  const pretaViaGtm = false;
 
   return (
     <html lang="en">
