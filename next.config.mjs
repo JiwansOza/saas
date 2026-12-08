@@ -63,7 +63,10 @@ const csp = [
     // googletagmanager appears here as well as in script-src: GTM fires tracking pixels as
     // images, and its noscript half is an iframe (see layout.js). Without frame-src those fall
     // back to default-src 'self' and are blocked - a CSP error that looks like a GTM outage.
-    "img-src 'self' data: https://cdn.dribbble.com https://*.pretasystems.com https://www.googletagmanager.com https://www.google-analytics.com",
+    // Preta element images (modal/banner/wizard logos and media) are stored in the dashboard's
+    // Supabase storage and the loader renders them by that URL, so img-src must allow it or
+    // live elements show with their images missing (preview has no CSP, so it looks fine there).
+    "img-src 'self' data: https://cdn.dribbble.com https://*.pretasystems.com https://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com",
     "frame-src https://www.googletagmanager.com",
     "font-src 'self' data:",
     "frame-ancestors 'self'",
